@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conta M-Pesa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: #f5f6fa;
+      color: #333;
+    }
+
+    .header {
+      padding: 25px 20px 15px 20px;
+      background: linear-gradient(90deg, #e60000, #cc0000);
+      color: white;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      position: relative;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 15px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .header-icons i:hover {
+      opacity: 0.8;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    .profile-circle {
+      width: 50px;
+      height: 50px;
+      background: white;
+      color: #e60000;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .account {
+      margin-top: 5px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .balance {
+      margin-top: 15px;
+      font-size: 1.8rem;   /* maior */
+      font-weight: 700;    /* mais grosso */
+      color: #fff;         /* branco para destaque */
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3); /* efeito realista */
+      transition: filter 0.3s ease;
+      text-align: center;
+    }
+
+    .balance.blur {
+      filter: blur(8px);
+    }
+
+    .show-balance {
+      display: block;
+      margin: 10px auto 0 auto;
+      padding: 6px 16px;
+      border: 1px solid white;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-align: center;
+      width: fit-content;
+    }
+
+    .show-balance:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px 10px;
+      margin: -20px 15px 15px 15px;
+    }
+
+    .action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #e60000;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .action .icon {
+      background: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+
+    .action:hover .icon {
+      transform: translateY(-3px);
+    }
+
+    .mini-extract {
+      background: #fff;
+      margin: 0 15px 15px 15px;
+      padding: 18px;
+      border-radius: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: background 0.3s;
+    }
+
+    .mini-extract:hover {
+      background: #f0f0f0;
+    }
+
+    .suggestions {
+      margin: 0 15px 80px 15px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .suggestions .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .suggestions .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .suggestions .card.red {
+      background: #e60000;
+      color: white;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      background: #fff;
+      padding: 12px 0;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.15);
+      font-size: 0.75rem;
+      color: #e60000;
+    }
+
+    .bottom-nav div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .bottom-nav .icon {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-top">
+      <div class="header-icons">
+        <i class="fas fa-bell"></i>
+        <i class="fas fa-qrcode"></i>
+        <i class="fas fa-search"></i>
+      </div>
+    </div>
+    <div class="profile">
+      <div class="profile-circle">RC</div>
+      <div>
+        <div>Olá Roque</div>
+        <div class="account">Conta M-Pesa</div>
+      </div>
+    </div>
+    <div id="balance" class="balance blur"> 25,252.52 MT</div>
+    <div id="toggleBalance" class="show-balance">Mostrar saldo</div>
+  </div>
+
+  <div class="actions">
+    <div class="action">
+      <div class="icon"><i class="fas fa-wallet"></i></div>
+      Meu Vodacom
+    </div>
+    <div class="action">
+      <div class="icon"><i class="fas fa-exchange-alt"></i></div>
+      Transferir
+    </div>
+    <div class="action">
+      <div class="icon"><i class="fas fa-lightbulb"></i></div>
+      CredeleC
+    </div>
+    <div class="action">
+      <div class="icon"><i class="fas fa-university"></i></div>
+      Levantamento
+    </div>
+  </div>
+
+  <div class="mini-extract">
+    Mini-Extracto
+    <span>➔</span>
+  </div>
+
+  <div class="suggestions">
+    <div class="card red">
+      <div>Meu Vodacom</div>
+      <div>Consulta Saldo, Recarga, Ativa Ofertas</div>
+    </div>
+    <div class="card" style="background:#6b3fa0; color:white;">
+      <div>Hollard Seguros</div>
+      <div>Paga Leve - Seguro Automóvel</div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div>
+      <div class="icon"><i class="fas fa-home"></i></div>
+      Página inicial
+    </div>
+    <div>
+      <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+      Vodacom
+    </div>
+    <div>
+      <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
+      Movimentar
+    </div>
+    <div>
+      <div class="icon"><i class="fas fa-cogs"></i></div>
+      Serviços
+    </div>
+  </div>
+
+  <script>
+    const balanceEl = document.getElementById("balance");
+    const toggleBtn = document.getElementById("toggleBalance");
+
+    toggleBtn.addEventListener("click", () => {
+      balanceEl.classList.toggle("blur");
+      if (balanceEl.classList.contains("blur")) {
+        toggleBtn.textContent = "Mostrar saldo";
+      } else {
+        toggleBtn.textContent = "Ocultar saldo";
+      }
+    });
+  </script>
+
+</body>
+</html>

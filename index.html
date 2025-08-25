@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela PIN</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #e60000; /* fundo vermelho */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      animation: fadeIn 1s ease;
+    }
+
+    .box {
+      background: #fff;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      animation: slideUp 0.8s ease;
+    }
+
+    .box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .pin-display {
+      font-size: 2rem;
+      letter-spacing: 12px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+      background: #f9f9f9;
+      min-height: 45px;
+      transition: border-color 0.3s;
+    }
+
+    .pin-display.error {
+      border-color: #e60000;
+      animation: shake 0.4s;
+    }
+
+    .phone {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .keypad {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      justify-items: center;
+    }
+
+    .key {
+      background: #f2f2f2;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      user-select: none;
+    }
+
+    .key:hover {
+      background: #e0e0e0;
+    }
+
+    .key:active {
+      transform: scale(0.9);
+    }
+
+    .key.del {
+      font-size: 1.2rem;
+      background: #eee;
+    }
+
+    .key.ok {
+      background: #e60000;
+      color: white;
+      font-weight: bold;
+    }
+
+    .key.ok:hover {
+      background: #b00000;
+    }
+
+    .forgot {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #444;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ANIMAÇÕES */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Por favor, digita o teu PIN</h2>
+    <div class="pin-display" id="pinDisplay"></div>
+    <div class="phone">Número de telefone: ********382</div>
+
+    <div class="keypad">
+      <div class="key" onclick="pressKey('1')">1</div>
+      <div class="key" onclick="pressKey('2')">2</div>
+      <div class="key" onclick="pressKey('3')">3</div>
+      <div class="key" onclick="pressKey('4')">4</div>
+      <div class="key" onclick="pressKey('5')">5</div>
+      <div class="key" onclick="pressKey('6')">6</div>
+      <div class="key" onclick="pressKey('7')">7</div>
+      <div class="key" onclick="pressKey('8')">8</div>
+      <div class="key" onclick="pressKey('9')">9</div>
+      <div class="key del" onclick="deleteKey()">⌫</div>
+      <div class="key" onclick="pressKey('0')">0</div>
+      <div class="key ok" onclick="submitPIN()">✔</div>
+    </div>
+
+    <div class="forgot">Esqueceste o teu PIN?</div>
+  </div>
+
+  <script>
+    let pin = "";
+
+    function pressKey(num) {
+      if (pin.length < 4) {
+        pin += num;
+        updateDisplay();
+      }
+    }
+
+    function deleteKey() {
+      pin = pin.slice(0, -1);
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      const pinDisplay = document.getElementById("pinDisplay");
+      pinDisplay.textContent = "•".repeat(pin.length);
+      pinDisplay.classList.remove("error");
+    }
+
+    function submitPIN() {
+      const pinDisplay = document.getElementById("pinDisplay");
+      if (pin.length === 4) {
+        // PIN correto = "2009"
+        if (pin === "2009") {
+          alert("PIN correto! Redirecionando...");
+          window.location.href = "tela1.html"; // coloque aqui a tela seguinte
+        } else {
+          pinDisplay.classList.add("error");
+          pin = "";
+          updateDisplay();
+        }
+      } else {
+        pinDisplay.classList.add("error");
+      }
+    }
+  </script>
+</body>
+</html>
